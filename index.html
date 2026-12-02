@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>French Revision Practice v40 | Tricolore 1 &amp; 2</title>
+<title>French Revision Practice v41 | Tricolore 1 &amp; 2</title>
 <meta name="description" content="Interactive French revision for Tricolore 1 and 2: immediate feedback, strict French marking, listening practice and collectible cards." />
 <meta name="theme-color" content="#2a3bd1" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232a3bd1'/%3E%3Crect x='46' width='5' height='64' fill='%23d7263d'/%3E%3Ctext x='26' y='43' font-size='28' font-weight='800' text-anchor='middle' fill='white' font-family='Georgia,serif'%3EFR%3C/text%3E%3C/svg%3E" />
@@ -604,6 +604,20 @@ html.study-fullscreen .question-card{box-shadow:2px 3px 0 var(--rule)}
 .topic-nav-name{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-weight:700}.topic-nav-pct{font-size:12px;flex:none;opacity:.95}.topic-nav-track{position:relative;display:block;height:7px;border-radius:20px;background:rgba(255,255,255,.25);overflow:hidden}.topic-nav-attempted,.topic-nav-mastered{position:absolute;left:0;top:0;height:100%;border-radius:20px}.topic-nav-attempted{background:#aab8ff}.topic-nav-mastered{background:#69d7a5}.topic-nav-count{font-size:11px;font-weight:500;opacity:.95}.topic-nav-resume{font-size:11px;font-weight:700;color:inherit}.side-nav-btn.active .topic-nav-track{background:rgba(0,0,0,.16)}.side-nav-btn.active .topic-nav-attempted{background:#8291cb}.side-nav-btn.active .topic-nav-mastered{background:#16865c}
 .practice-rule-row{display:flex;justify-content:flex-end;margin:7px 0 0}#practiceRuleBtn{min-height:42px;padding:7px 12px;background:#fff;color:var(--ink);border:1.5px solid var(--rule-strong);border-radius:9px;font-weight:700;font-size:14px;cursor:pointer}#practiceRuleBtn[aria-expanded="true"]{background:#edf0ff}.practice-rule-panel{border:1px solid var(--rule-strong);background:#f5f7ff;border-radius:12px;padding:12px;margin:8px 0;overflow-wrap:anywhere}.practice-rule-panel h4{margin:0 0 10px}.practice-rule-panel .review-grid{grid-template-columns:1fr;gap:8px}.practice-rule-panel .review-box{padding:10px}.practice-rule-panel .review-box h4{margin:0 0 5px}#practiceRuleClose{margin-top:10px;min-height:44px}.topic-resume-note{padding:12px;background:#eef4ff;border:1px solid var(--rule-strong);border-radius:10px;font-weight:600;line-height:1.45}.review-actions{flex-wrap:wrap;gap:10px}@media(max-width:850px){#practiceRuleBtn{min-height:44px}.practice-rule-row{margin:5px 0}.topic-nav-count{font-size:12px}}
 
+
+/* v41: keep text entry above the mobile keyboard. Normal focus view stays centred. */
+html.mobile-answer-editing{scroll-behavior:auto;overflow-anchor:none;scroll-padding-top:12px;scroll-padding-bottom:12px}
+html.mobile-answer-editing body,
+html.study-fullscreen.mobile-answer-editing body{min-height:0;display:block}
+html.mobile-answer-editing .topbar{position:relative;top:auto}
+html.mobile-answer-editing body:has(#app:not(.hidden)) main{display:block;min-height:0;flex:none;padding-top:12px;padding-bottom:calc(24px + var(--keyboard-cover,0px))}
+html.mobile-answer-editing #app:not(.hidden){display:block;min-height:0;flex:none;justify-content:flex-start}
+html.mobile-answer-editing #app.focus-practice .practice{margin:0 auto!important}
+html.mobile-answer-editing .question-card{overflow-anchor:none}
+html.mobile-answer-editing .navrow,html.mobile-answer-editing[data-device="phone"] .navrow{position:static;bottom:auto}
+html.mobile-answer-editing #openAnswer{scroll-margin:12px 0;font-size:18px}
+html.mobile-answer-editing textarea#openAnswer{min-height:100px;max-height:max(100px,calc(var(--visible-height,400px) - 44px));line-height:1.6}
+
 </style>
 </head>
 <body>
@@ -611,7 +625,7 @@ html.study-fullscreen .question-card{box-shadow:2px 3px 0 var(--rule)}
 <noscript><p style="margin:0;padding:14px 18px;background:#fff5db;color:#5a3b00;font:16px/1.4 system-ui,sans-serif">This revision tool needs JavaScript. Please enable it in your browser settings and reload the page.</p></noscript>
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand"><div class="mark">FR</div><div>French Revision Practice <span class="ver-badge">Version 40</span><small>Tricolore 1 &amp; Tricolore 2 · Term 1</small></div></div>
+    <div class="brand"><div class="mark">FR</div><div>French Revision Practice <span class="ver-badge">Version 41</span><small>Tricolore 1 &amp; Tricolore 2 · Term 1</small></div></div>
     <div class="top-tools"><button id="sidebarToggle" type="button" aria-controls="workspaceMenu" aria-expanded="false">☰ Menu</button><button id="fullscreenToggle" type="button" aria-pressed="false" aria-label="Full screen" title="Full screen"><span aria-hidden="true">⛶</span><span class="screen-label">Full screen</span></button><button id="deviceToggle" type="button" aria-haspopup="dialog" aria-label="Device layout" title="Device layout">💻</button><button id="soundToggle" type="button" aria-pressed="true" aria-label="Sound effects" title="Sound effects">🔊</button></div>
     <div class="top-actions"><label for="headerLanguage" class="lang-label" data-i18n="instruction">Instruction language</label><select id="headerLanguage" class="lang-select" aria-label="Instruction language"><option value="en">English</option><option value="hy">Հայերեն</option><option value="ru">Русский</option></select><button id="homeBtn" data-i18n="home">Home</button><button id="resetBtn">Reset progress</button></div>
   </div>
@@ -3627,7 +3641,7 @@ applyLanguage(siteLanguage);
   if(focusMode){await exitFocus();return}
   focusMode=true;paint();if(currentLevel)closeWorkspaceMenu();resetScroll();
   // iOS Safari and embedded browsers may reject native fullscreen; the in-page layout remains active.
-  try{const request=root.requestFullscreen||root.webkitRequestFullscreen;if(request){await request.call(root);nativeEntered=!!nativeElement()}}catch{}
+  try{const request=root.requestFullscreen||root.webkitRequestFullscreen;if(request&&!isPhone()&&!matchMedia("(pointer: coarse)").matches){await request.call(root);nativeEntered=!!nativeElement()}}catch{}
  });
  function nativeChange(){if(nativeElement()){nativeEntered=true;focusMode=true;paint()}else if(nativeEntered){nativeEntered=false;focusMode=false;paint();syncDrawer();resetScroll()}}
  document.addEventListener('fullscreenchange',nativeChange);document.addEventListener('webkitfullscreenchange',nativeChange);
@@ -3700,6 +3714,53 @@ applyLanguage(siteLanguage);
  const reset0=clearLevelProgress;clearLevelProgress=function(level){reset0(level);const keys=Array.from({length:safeStorage.length},(_,i)=>safeStorage.key(i)).filter(k=>k&&k.startsWith(prefix+level+'_'));keys.forEach(k=>safeStorage.removeItem(k));if(active?.level===level){active=null;lastDrafts={}}};
  const language0=applyLanguage;applyLanguage=function(lang){language0(lang);inlineReview();reviewState();$('practiceRuleClose').textContent=w().hide;updateNav()};
  applyLanguage(siteLanguage);
+})();
+
+
+// v41: mobile keyboard-aware practice; do not change question state or storage.
+(()=>{
+ const root=document.documentElement,vv=window.visualViewport;
+ const mobile=()=>deviceMode()==='phone'||innerWidth<=850||matchMedia('(pointer: coarse)').matches;
+ const field=()=>{const e=document.activeElement;return e?.id==='openAnswer'&&e.getClientRects().length?e:null};
+ let baseline=vv?.height||innerHeight,wasEditing=false,raf=0,blurTimer=0;
+ function reveal(){
+  raf=0;const el=field();if(!el||!root.classList.contains('mobile-answer-editing'))return;
+  const top=(vv?.offsetTop||0)+12, bottom=(vv?.offsetTop||0)+(vv?.height||innerHeight)-14;
+  const r=el.getBoundingClientRect();
+  if(r.height>bottom-top){if(r.top<top||r.top>bottom-55)window.scrollBy({top:r.top-top,behavior:'instant'});}
+  else if(r.bottom>bottom)window.scrollBy({top:r.bottom-bottom,behavior:'instant'});
+  else if(r.top<top)window.scrollBy({top:r.top-top,behavior:'instant'});
+ }
+ function scheduleReveal(){if(!raf)raf=requestAnimationFrame(reveal)}
+ function sync(ensure=true){
+  const h=vv?.height||innerHeight;
+  const active=mobile()&&!!field();
+  const keyboard=mobile()&&wasEditing&&baseline-h>100;
+  const editing=active||keyboard;
+  if(!editing)baseline=h;
+  if(editing){
+   root.style.setProperty('--visible-height',`${h}px`);
+   // visualViewport can shrink while the layout viewport stays unchanged (Android/iOS).
+   const cover=Math.max(0,root.clientHeight-h-(vv?.offsetTop||0));
+   root.style.setProperty('--keyboard-cover',`${Math.round(cover)}px`);
+   root.classList.add('mobile-answer-editing');
+   if(active&&ensure)scheduleReveal();
+  }else{
+   root.classList.remove('mobile-answer-editing');root.style.removeProperty('--keyboard-cover');root.style.removeProperty('--visible-height');
+  }
+  wasEditing=editing;
+ }
+ document.addEventListener('focusin',e=>{if(e.target.id!=='openAnswer'||!mobile())return;clearTimeout(blurTimer);sync();});
+ document.addEventListener('focusout',e=>{if(e.target.id!=='openAnswer')return;clearTimeout(blurTimer);blurTimer=setTimeout(()=>sync(false),160)});
+ // Only resize/focus triggers repositioning; typing and manual scrolling are not interrupted.
+ vv?.addEventListener('resize',()=>sync());
+ window.addEventListener('resize',()=>sync());
+ window.addEventListener('orientationchange',()=>{baseline=vv?.height||innerHeight;sync()});
+ // A keyboard may close without blurring the field. In that case stay top-aligned until blur.
+ // Remove editing state when a new question replaces the focused element.
+ const previousRender=renderQuestion;
+ renderQuestion=function(){previousRender();sync(false)};
+ sync(false);
 })();
 
 </script>
